@@ -1,4 +1,235 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <title>Determiners Quiz - Fill in the blanks</title> <meta name="viewport" content="width=device-width, initial-scale=1" /> <style> body { margin: 0; padding: 20px; font-family: Arial, sans-serif; background: #f7f9fc; color: #222; } .quiz-container { max-width: 700px; margin: 0 auto; background: #fff; padding: 25px 30px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); } h2 { text-align: center; margin-bottom: 25px; color: #1976d2; } ol { padding-left: 18px; } li { margin-bottom: 25px; font-size: 1.05rem; } input[type="text"] { width: 100px; padding: 7px 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 1rem; transition: border-color 0.3s; } input[type="text"]:focus { border-color: #1976d2; outline: none; } .submit-btn, #retry-btn { display: block; width: 100%; background: #1976d2; color: #fff; font-size: 1.1rem; font-weight: 600; border: none; padding: 12px; border-radius: 8px; margin-top: 20px; cursor: pointer; transition: background-color 0.3s ease; } .submit-btn:hover, #retry-btn:hover { background: #125a9e; } .feedback { margin-top: 8px; font-weight: 600; min-height: 24px; } .correct-feedback { color: #2e7d32; } .wrong-feedback { color: #c62828; } .explanation { margin-top: 5px; font-size: 0.9rem; color: #555; } </style> </head> <body> <div class="quiz-container"> <h2>Determiners Quiz - Fill in the blanks</h2> <form id="quiz-form"> <ol> <li> He hasn't got <input type="text" id="q1" autocomplete="off" /> money in his pocket. (an, some, few) <div id="feedback-q1" class="feedback"></div> <div class="explanation" id="ex-q1" style="display:none;"> Correct answer: <b>some</b>. 'Some' is used with uncountable nouns like money. </div> </li> <li> How <input type="text" id="q2" autocomplete="off" /> time do you take to reach your school? (many, much, any) <div id="feedback-q2" class="feedback"></div> <div class="explanation" id="ex-q2" style="display:none;"> Correct answer: <b>much</b>. 'Much' is used with uncountable nouns like time. </div> </li> <li> The <input type="text" id="q3" autocomplete="off" /> milk was taken for tea. (all, whole, few) <div id="feedback-q3" class="feedback"></div> <div class="explanation" id="ex-q3" style="display:none;"> Correct answer: <b>whole</b>. 'Whole' means complete, used for uncountable nouns like milk. </div> </li> <li> The school library has <input type="text" id="q4" autocomplete="off" /> books on Psychology. (few, little, much) <div id="feedback-q4" class="feedback"></div> <div class="explanation" id="ex-q4" style="display:none;"> Correct answer: <b>few</b>. 'Few' is used with countable nouns like books meaning a small number. </div> </li> <li> She doesn't have <input type="text" id="q5" autocomplete="off" /> money left in her account. (much, many, few) <div id="feedback-q5" class="feedback"></div> <div class="explanation" id="ex-q5" style="display:none;"> Correct answer: <b>much</b>. 'Much' is used with uncountable nouns like money (negative sentence). </div> </li> <li> He has visited <input type="text" id="q6" autocomplete="off" /> countries in Europe. (much, a little, several) <div id="feedback-q6" class="feedback"></div> <div class="explanation" id="ex-q6" style="display:none;"> Correct answer: <b>several</b>. 'Several' is used with countable nouns meaning more than a few. </div> </li> <li> There isn't <input type="text" id="q7" autocomplete="off" /> juice left in the bottle. (many, much, some) <div id="feedback-q7" class="feedback"></div> <div class="explanation" id="ex-q7" style="display:none;"> Correct answer: <b>much</b>. 'Much' for uncountable nouns in negative sentences. </div> </li> <li> Please give me <input type="text" id="q8" autocomplete="off" /> advice on this matter. (some, many, few) <div id="feedback-q8" class="feedback"></div> <div class="explanation" id="ex-q8" style="display:none;"> Correct answer: <b>some</b>. 'Some' is used for uncountable nouns in positive sentences. </div> </li> </ol> <button type="button" class="submit-btn" id="submit-btn">Submit Answers</button> </form>
-<button id="retry-btn" style="display:none;">🔄 Retry Quiz</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Determiners Quiz - One Question with Options</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  body {
+    margin: 0; padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f7f9fc;
+    color: #222;
+  }
+  .quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1976d2;
+  }
+  #question-text {
+    font-size: 1.15rem;
+    margin-bottom: 18px;
+  }
+  .options {
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+  .feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 35px;
+  }
+  .correct {
+    color: #2e7d32;
+  }
+  .wrong {
+    color: #c62828;
+  }
+  .explanation {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  button {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(25,118,210,0.5);
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 20px;
+  }
+  button:hover {
+    background: #125a9e;
+    transform: scale(1.05);
+  }
+  select {
+    width: 180px;
+    padding: 8px 10px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 2px solid #ddd;
+    transition: border-color 0.3s;
+  }
+  select:focus {
+    outline: none;
+    border-color: #1976d2;
+  }
+</style>
+</head>
+<body>
 
-</div> <script> const answers = { q1: "some", q2: "much", q3: "whole", q4: "few", q5: "much", q6: "several", q7: "much", q8: "some" }; const form = document.getElementById("quiz-form"); const retryBtn = document.getElementById("retry-btn"); const submitBtn = document.getElementById("submit-btn"); submitBtn.addEventListener("click", function() { let total = Object.keys(answers).length; let correctCount = 0; for(let i=1; i<=total; i++){ const input = document.getElementById(`q${i}`); const feedbackDiv = document.getElementById(`feedback-q${i}`); const explanationDiv = document.getElementById(`ex-q${i}`); let userAnswer = input.value.trim().toLowerCase(); let correctAnswer = answers[`q${i}`]; input.style.borderColor = "#ddd"; feedbackDiv.textContent = ""; explanationDiv.style.display = "none"; if(userAnswer === correctAnswer){ correctCount++; input.style.borderColor = "green"; feedbackDiv.className = "feedback correct-feedback"; feedbackDiv.textContent = "Correct ✅"; } else { input.style.borderColor = "red"; feedbackDiv.className = "feedback wrong-feedback"; feedbackDiv.textContent = "Wrong ❌"; explanationDiv.style.display = "block"; } } submitBtn.style.display = "none"; retryBtn.style.display = "block"; const scoreDiv = document.createElement("div"); scoreDiv.style.marginTop = "20px"; scoreDiv.style.fontWeight = "700"; scoreDiv.textContent = `Your Score: ${correctCount} / ${total}`; form.appendChild(scoreDiv); }); retryBtn.addEventListener("click", () => { for(let i=1; i<=Object.keys(answers).length; i++){ const input = document.getElementById(`q${i}`); const feedbackDiv = document.getElementById(`feedback-q${i}`); const explanationDiv = document.getElementById(`ex-q${i}`); input.value = ""; input.style.borderColor = "#ddd"; feedbackDiv.textContent = ""; feedbackDiv.className = "feedback"; explanationDiv.style.display = "none"; } const scoreDiv = form.querySelector("div[style]"); if(scoreDiv) scoreDiv.remove(); submitBtn.style.display = "block"; retryBtn.style.display = "none"; }); </script> </body> </html>
+<div class="quiz-container">
+  <h2>Determiners Quiz - Fill in the blanks</h2>
+
+  <div id="question-text"></div>
+  <div class="options">
+    <label for="answer-select">Choose (a/an/the): </label>
+    <select id="answer-select">
+      <!-- Options dynamically added -->
+    </select>
+  </div>
+
+  <div id="feedback" class="feedback"></div>
+
+  <button id="submit-btn">Submit Answer</button>
+  <button id="next-btn" style="display:none;">Next Question ➡</button>
+  <button id="retry-btn" style="display:none;">🔄 Retry Quiz</button>
+</div>
+
+<script>
+const quizData = [
+  {
+    q: "He hasn't got ___ money in his pocket.",
+    options: ["an", "some", "few"],
+    ans: "some",
+    explanation: "'Some' is used with uncountable nouns like money."
+  },
+  {
+    q: "How ___ time do you take to reach your school?",
+    options: ["many", "much", "any"],
+    ans: "much",
+    explanation: "'Much' is used with uncountable nouns like time."
+  },
+  {
+    q: "The ___ milk was taken for tea.",
+    options: ["all", "whole", "few"],
+    ans: "whole",
+    explanation: "'Whole' means complete, used for uncountable nouns like milk."
+  },
+  {
+    q: "The school library has ___ books on Psychology.",
+    options: ["few", "little", "much"],
+    ans: "few",
+    explanation: "'Few' is used with countable nouns like books meaning a small number."
+  },
+  {
+    q: "She doesn't have ___ money left in her account.",
+    options: ["much", "many", "few"],
+    ans: "much",
+    explanation: "'Much' is used with uncountable nouns in negative sentences."
+  },
+  {
+    q: "He has visited ___ countries in Europe.",
+    options: ["much", "a little", "several"],
+    ans: "several",
+    explanation: "'Several' is used with countable nouns meaning more than a few."
+  },
+  {
+    q: "There isn't ___ juice left in the bottle.",
+    options: ["many", "much", "some"],
+    ans: "much",
+    explanation: "'Much' for uncountable nouns in negative sentences."
+  },
+  {
+    q: "Please give me ___ advice on this matter.",
+    options: ["some", "many", "few"],
+    ans: "some",
+    explanation: "'Some' is used for uncountable nouns in positive sentences."
+  }
+];
+
+let index = 0;
+let score = 0;
+
+const questionText = document.getElementById("question-text");
+const answerSelect = document.getElementById("answer-select");
+const feedback = document.getElementById("feedback");
+const submitBtn = document.getElementById("submit-btn");
+const nextBtn = document.getElementById("next-btn");
+const retryBtn = document.getElementById("retry-btn");
+
+function loadQuestion() {
+  feedback.textContent = "";
+  submitBtn.style.display = "inline-block";
+  nextBtn.style.display = "none";
+  answerSelect.disabled = false;
+
+  const currentQ = quizData[index];
+  questionText.textContent = `Q${index + 1}. ${currentQ.q}`;
+  
+  // Clear and populate options dropdown
+  answerSelect.innerHTML = "";
+  currentQ.options.forEach(opt => {
+    const option = document.createElement("option");
+    option.value = opt.toLowerCase();
+    option.textContent = opt;
+    answerSelect.appendChild(option);
+  });
+}
+
+function checkAnswer() {
+  let userAns = answerSelect.value.toLowerCase();
+  let correctAns = quizData[index].ans.toLowerCase();
+
+  answerSelect.disabled = true;
+
+  if (userAns === correctAns) {
+    feedback.innerHTML = `<span class="correct">✅ Correct!</span>`;
+    score++;
+  } else {
+    feedback.innerHTML = `<span class="wrong">❌ Wrong!</span><br><small>${quizData[index].explanation}<br>Correct answer: <b>${quizData[index].ans}</b></small>`;
+  }
+
+  submitBtn.style.display = "none";
+  nextBtn.style.display = "inline-block";
+}
+
+function nextQuestion() {
+  index++;
+  if (index < quizData.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  questionText.textContent = "Quiz Completed!";
+  answerSelect.style.display = "none";
+  submitBtn.style.display = "none";
+  nextBtn.style.display = "none";
+  feedback.innerHTML = `<strong>Your Score: ${score} / ${quizData.length}</strong>`;
+  retryBtn.style.display = "inline-block";
+}
+
+function retryQuiz() {
+  index = 0;
+  score = 0;
+  answerSelect.style.display = "inline-block";
+  feedback.textContent = "";
+  retryBtn.style.display = "none";
+  loadQuestion();
+  submitBtn.style.display = "inline-block";
+}
+
+submitBtn.addEventListener("click", checkAnswer);
+nextBtn.addEventListener("click", nextQuestion);
+retryBtn.addEventListener("click", retryQuiz);
+
+loadQuestion();
+</script>
+
+</body>
+</html>
